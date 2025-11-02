@@ -1,0 +1,13 @@
+package com.library.backend.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.library.backend.entity.PendingBooksEntity;
+
+@Repository
+public interface PendingBooksRepository extends JpaRepository<PendingBooksEntity, Integer> {
+	
+	
+}

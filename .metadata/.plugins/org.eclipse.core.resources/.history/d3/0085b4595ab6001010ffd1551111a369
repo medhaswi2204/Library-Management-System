@@ -1,0 +1,21 @@
+package com.library.backend.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "pendingbooks")
+public class PendingBooksEntity {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Integer purchaseid;
+
+  private Integer userid;
+  private String username;
+  private Integer book_id;
+  private String book_title;
+  private String book_image;
+
+  // Getters and setters
+}
+

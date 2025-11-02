@@ -1,0 +1,35 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+.background{
+    background-image: url("../assets/LibraryImage.jpg");
+    height: 100vh;
+    width: 100vw;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.outer_container{
+    /* border: 2px solid white; */
+    height: 100vh;
+    width: 100vw;
+    color: aliceblue;
+    text-align: center;
+}
+
+.inner_container{
+    /* background: rgba(255, 255, 255, 0.1); */
+    backdrop-filter: blur(2px);
+    border: solid 1px black;
+    margin-left:  35%;
+    margin-top: 15vh;
+    width: 400px;
+    height: 300px;
+    padding-top: 20vh;
+    padding-left: 6vw;
+    box-shadow: 4px 8px 16px 0px gray;
+    z-index: 1000000;
+}

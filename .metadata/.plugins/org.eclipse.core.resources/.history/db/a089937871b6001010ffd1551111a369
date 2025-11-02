@@ -1,0 +1,139 @@
+package com.library.backend.controller;
+
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.library.backend.entity.PendingBooksEntity;
+import com.library.backend.repository.BookRepository;
+import com.library.backend.repository.PendingBooksRepository;
+import com.library.backend.repository.UserRepository;
+
+@CrossOrigin(origins = "http://localhost:5173")
+@RestController
+@RequestMapping("/api")
+public class RentBookController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private BookRepository bookRepository;
+
+    @Autowired
+    private PendingBooksRepository pendingBookRepository;
+
+    @PostMapping("/rentbook")
+    public ResponseEntity<?> rentBook(@RequestParam Integer userid, @RequestParam Integer bookid) {
+        
+    	
+//    	// 1. Check if user already has this book rented
+//        boolean alreadyRented = pendingBookRepository
+//            .findByUseridAndBook_id(userid, bookid)
+//            .size() > 0;
+//
+//        if (alreadyRented) {
+//            return ResponseEntity.badRequest().body("User already has this book rented. Return first before renting again.");
+//        }
+//
+//        // 2. Find user by userid
+//        var userOptional = userRepository.findById(userid);
+//        if (userOptional.isEmpty()) {
+//            return ResponseEntity.badRequest().body("User not found");
+//        }
+    	
+    	
+    	
+    	// 1. Find user by userid
+        var userOptional = userRepository.findById(userid);
+        if (userOptional.isEmpty()) {
+            return ResponseEntity.badRequest().body("User not found");
+        }
+
+        // 2. Find book by bookid
+        var bookOptional = bookRepository.findById(bookid);
+        if (bookOptional.isEmpty()) {
+            return ResponseEntity.badRequest().body("Book not found");
+        }
+
+        var book = bookOptional.get();
+
+        // 3. Check availability
+        if (book.getAvailableBooks() <= 0) {
+            return ResponseEntity.badRequest().body("No available copies to rent");
+        }
+
+        // 4. Create new PendingBook record
+        PendingBooksEntity pendingBook = new PendingBooksEntity();
+        pendingBook.setUserid(userid);
+        pendingBook.setUsername(userOptional.get().getUsername()); // Confirm getter matches your User entity
+        pendingBook.setBook_id(bookid);
+        pendingBook.setBook_title(book.getBookName()); // Confirm getter matches your Book entity
+        pendingBook.setBook_image(book.getBookImage()); // FIXED: Use actual image field here
+
+        // 5. Save to pendingbooks
+        pendingBookRepository.save(pendingBook);
+
+        // 6. Update book counts
+        book.setAvailableBooks(book.getAvailableBooks() - 1);
+        book.setRentedBooks(book.getRentedBooks() + 1);
+        bookRepository.save(book);
+
+        return ResponseEntity.ok("Book rented successfully");
+    }
+
+    // Get all pending books
+    @GetMapping("/pendingBooks")
+    public ResponseEntity<?> getAllPendingBooks() {
+        return ResponseEntity.ok(pendingBookRepository.findAll());
+    }
+
+    // Get pending books by user ID
+    @GetMapping("/pendingBooks/user/{userId}")
+    public ResponseEntity<?> getPendingBooksByUser(@PathVariable Integer userId) {
+        return ResponseEntity.ok(pendingBookRepository.findByUserid(userId));
+    }
+    
+    @GetMapping("/user/{username}")
+    public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
+        var userOptional = userRepository.findByUsername(username);
+        if (userOptional.isEmpty()) {
+            return ResponseEntity.badRequest().body("User not found");
+        }
+        var user = userOptional.get();
+        Map<String,Object> userData = Map.of(
+            "userid", user.getUserid(),
+            "username", user.getUsername()
+        );
+        return ResponseEntity.ok(userData);
+    }
+
+    
+    @DeleteMapping("/returnbook/{purchaseid}")
+    public ResponseEntity<?> returnBook(@PathVariable Integer purchaseid) {
+        var pendingBookOptional = pendingBookRepository.findById(purchaseid);
+        if (pendingBookOptional.isEmpty()) {
+            return ResponseEntity.badRequest().body("Pending book entry not found");
+        }
+
+        PendingBooksEntity pendingBook = pendingBookOptional.get();
+        Integer bookId = pendingBook.getBook_id();
+
+        // Delete pending book record (return book)
+        pendingBookRepository.deleteById(purchaseid);
+
+        // Update book inventory
+        var bookOptional = bookRepository.findById(bookId);
+        if (bookOptional.isPresent()) {
+            var book = bookOptional.get();
+            book.setAvailableBooks(book.getAvailableBooks() + 1);
+            book.setRentedBooks(book.getRentedBooks() - 1);
+            bookRepository.save(book);
+        }
+
+        return ResponseEntity.ok("Book returned successfully");
+    }
+
+}

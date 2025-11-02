@@ -1,0 +1,76 @@
+package com.library.backend.controller;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.library.backend.entity.PendingBooksEntity;
+import com.library.backend.repository.BookRepository;
+import com.library.backend.repository.PendingBooksRepository;
+import com.library.backend.repository.UserRepository;
+
+@RestController
+@RequestMapping("/api")
+public class RentBookController {
+
+    @Autowired
+    private UserRepository userRepository; // Your existing user repository
+
+    @Autowired
+    private BookRepository bookRepository; // Your existing books repository
+
+    @Autowired
+    private PendingBooksRepository pendingBookRepository;
+
+    @PostMapping("/rentbook")
+    public ResponseEntity<?> rentBook(@RequestParam Integer userid, @RequestParam Integer bookid) {
+        // 1. Find user by userid
+        var user = userRepository.findById(userid);
+        if (user.isEmpty()) {
+            return ResponseEntity.badRequest().body("User not found");
+        }
+
+        // 2. Find book by bookid
+        var bookOptional = bookRepository.findById(bookid);
+        if (bookOptional.isEmpty()) {
+            return ResponseEntity.badRequest().body("Book not found");
+        }
+
+        var book = bookOptional.get();
+
+        // 3. Check availability
+        if (book.getAvailableBooks() <= 0) {
+            return ResponseEntity.badRequest().body("No available copies to rent");
+        }
+
+        // 4. Create new PendingBook record
+        PendingBooksEntity pendingBook = new PendingBooksEntity();
+        pendingBook.setUserid(userid);
+        pendingBook.setUsername(user.get().getUsername()); // adjust getter as per your User entity
+        pendingBook.setBook_id(bookid);
+        pendingBook.setBook_title(book.getBookName()); // adjust getter as per your Book entity
+        pendingBook.setBook_image(book.getBookName()); // adjust getter as per your Book entity
+
+        // 5. Save to pendingbooks
+        pendingBookRepository.save(pendingBook);
+
+        // 6. Update book counts: availableBooks -= 1, rentedBooks += 1
+        book.setAvailableBooks(book.getAvailableBooks() - 1);
+        book.setRentedBooks(book.getRentedBooks() + 1);
+        bookRepository.save(book);
+
+        return ResponseEntity.ok("Book rented successfully");
+    }
+    
+    // Get all pending books
+    @GetMapping("/pendingBooks")
+    public ResponseEntity<?> getAllPendingBooks() {
+        return ResponseEntity.ok(pendingBookRepository.findAll());
+    }
+
+    // Get pending books by user ID
+    @GetMapping("/pendingBooks/user/{userId}")
+    public ResponseEntity<?> getPendingBooksByUser(@PathVariable Integer userId) {
+        return ResponseEntity.ok(pendingBookRepository.findByUserid(userId));
+    }
+
+}

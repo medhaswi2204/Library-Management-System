@@ -1,0 +1,63 @@
+.create{
+    background-image: url("../assets/Adminhome.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    width: 100vw;
+    cursor: pointer;
+    padding: 120px;
+}
+.createcard{
+    /* background-image: url("../assets/Adminhome.jpg"); */
+    height: 310px;
+    width: 500px;
+    /* border: 2px solid black; */
+    backdrop-filter: blur(5px);
+    margin: auto;
+    /* padding-top: 120px; */
+    cursor: pointer;
+    box-shadow: 0px 2px 8px black;
+}
+.nav{
+    height: 60px;
+    box-shadow: 0px 2px 5px gray;
+    width: 498px;
+}
+
+ol{
+    padding: 20px;
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.createtable{
+    /* border: 2px solid black; */
+    width: 300px;
+    margin: auto;
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+.createbutton{
+    margin-top: 22px;
+    text-align: center;
+}
+
+.createbook{
+    padding: 25px;
+}
+.createbookcard{
+    height: 500px;
+    width: 500px;
+    /* border: 2px solid black; */
+    backdrop-filter: blur(5px);
+    margin: auto;
+    /* padding-left: 30px; */
+    /* padding-top: 120px; */
+    cursor: pointer;
+    box-shadow: 0px 2px 8px black;
+}

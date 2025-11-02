@@ -1,0 +1,63 @@
+package com.library.backend.request;
+
+public class BookRequest {
+	
+	private String bookName;
+	private String bookAuthor;
+	private String gener;
+	private float cost;
+	private int totalBooks;
+	public String getBookName() {
+		return bookName;
+	}
+	public void setBookName(String bookName) {
+		this.bookName = bookName;
+	}
+	public String getBookAuthor() {
+		return bookAuthor;
+	}
+	public void setBookAuthor(String bookAuthor) {
+		this.bookAuthor = bookAuthor;
+	}
+	public String getGener() {
+		return gener;
+	}
+	public void setGener(String gener) {
+		this.gener = gener;
+	}
+	public float getCost() {
+		return cost;
+	}
+	public void setCost(float cost) {
+		this.cost = cost;
+	}
+	public int getTotalBooks() {
+		return totalBooks;
+	}
+	public void setTotalBooks(int totalBooks) {
+		this.totalBooks = totalBooks;
+	}
+	public int getRented() {
+		return rented;
+	}
+	public void setRented(int rented) {
+		this.rented = rented;
+	}
+	public String getBookImg() {
+		return bookImg;
+	}
+	public void setBookImg(String bookImg) {
+		this.bookImg = bookImg;
+	}
+	public int getAvailableBooks() {
+		return availableBooks;
+	}
+	public void setAvailableBooks(int availableBooks) {
+		this.availableBooks = availableBooks;
+	}
+	private int rented;
+	private String bookImg;
+	private int availableBooks;
+	
+	
+}

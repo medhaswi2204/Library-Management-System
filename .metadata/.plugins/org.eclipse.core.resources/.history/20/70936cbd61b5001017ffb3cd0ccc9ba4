@@ -1,0 +1,57 @@
+package com.library.backend.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "books")
+public class BookEntity {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer bookid;
+	
+	@Column(nullable = false, unique = true)
+	private String bookName;
+	
+	@Column
+	private String Book_Author;
+	
+	@Column
+	private String Gener;
+	
+	@Column(nullable = false)
+	private float cost;
+	
+	private int availabe;
+	
+	private String bookimg
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}

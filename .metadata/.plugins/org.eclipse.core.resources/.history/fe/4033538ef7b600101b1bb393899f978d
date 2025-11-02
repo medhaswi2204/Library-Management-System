@@ -1,0 +1,13 @@
+package com.library.backend.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.library.backend.entity.BorrowingHistoryEntity;
+
+
+public interface BorrowingHistoryRepository extends JpaRepository<BorrowingHistoryEntity, Integer>{
+	
+	Optional<BorrowingHistoryEntity> findByPurchaseid(Integer purchaseid);
+
+
+}

@@ -1,0 +1,39 @@
+package com.library.backend.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.library.backend.entity.BookEntity;
+import com.library.backend.repository.BookRepository;
+import com.library.backend.request.BookRequest;
+
+@CrossOrigin(origins = "http://localhost:5173/")
+@RestController
+@RequestMapping("/api")
+public class BookController {
+	
+	@Autowired
+	private BookRepository bookRepository;
+	
+	@GetMapping("/api/books")
+	public List<BookEntity> getAllBooks(){
+		return bookRepository.findAll();
+	}
+	
+	@PostMapping("/books")
+	public BookEntity addBook(@RequestBody BookRequest bookRequest) {
+		BookEntity book = new BookEntity();
+		book.setBookName(bookRequest.getBookName());
+		book.setBook_author(bookRequest.getBook_author());
+		book.setBookimg(bookRequest.getBookimg());
+		return bookRepository.save(book);
+	}
+
+}

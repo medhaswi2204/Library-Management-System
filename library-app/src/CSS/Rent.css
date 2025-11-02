@@ -1,0 +1,81 @@
+.rent{
+    background-image: url("../assets/Adminhome.jpg");
+    height: 300vh;
+    width: 100vw;
+    background-size: contain;
+}
+
+.rent-nav{
+    height: 50px;
+    width: inherit;
+    /* border: 2px solid red; */
+    box-shadow: 0px 5px 8px gray;
+    text-align: center;
+    padding-top: 10px;
+    cursor: pointer;
+}
+
+.rent-card{
+        /* border: 2px solid red; */
+        height: 36vh;
+        width: 30vw;
+        margin: auto;
+        margin-top: 120px;
+        box-shadow: 0px 5px 8px black;
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        text-align: center;
+        cursor: pointer;
+}
+
+.rent-subnav{
+    height: 50px;
+    width: inherit;
+    box-shadow: 0px 1px 4px black;
+    padding-top: 10px;
+}
+
+.rent-foot{
+    height: 50px;
+    width: inherit;
+    padding-top: 10px;
+}
+
+.form{
+    height: 100px;
+    width: inherit;
+    /* border: 2px solid red; */
+    padding-top: 48px;
+}
+
+.msg{
+    font-size: 22px;
+    padding-top: 15px;
+    font-weight: 700;
+}
+
+.rent-book-card{
+    height: 400px;
+}
+
+.rent-user-card{
+    height: 360px;
+}
+
+.book-cnt{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 15px;
+    /* height: 500px; */
+}
+.rent-det{
+    padding: 10px 10px;
+    height: 70px;
+    /* border: 2px solid red; */
+}
+
+.rent-id{
+    text-align: center;
+    /* border: 2px solid red; */
+}

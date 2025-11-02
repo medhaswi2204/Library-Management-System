@@ -1,0 +1,37 @@
+package com.library.backend.request;
+
+public class BookRequest {
+	
+	private String bookName;
+	private String book_author;
+	private String Gener;
+	private String bookimg;
+	
+	public String getBookimg() {
+		return bookimg;
+	}
+	public void setBookimg(String bookimg) {
+		this.bookimg = bookimg;
+	}
+	public String getBookName() {
+		return bookName;
+	}
+	public void setBookName(String bookName) {
+		this.bookName = bookName;
+	}
+	public String getBook_author() {
+		return book_author;
+	}
+	public void setBook_author(String book_author) {
+		this.book_author = book_author;
+	}
+	public String getGener() {
+		return Gener;
+	}
+	public void setGener(String gener) {
+		Gener = gener;
+	}
+	
+	
+
+}

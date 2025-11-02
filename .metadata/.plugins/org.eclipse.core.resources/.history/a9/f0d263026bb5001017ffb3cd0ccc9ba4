@@ -1,0 +1,30 @@
+package com.library.backend.request;
+
+public class LoginRequest {
+	
+	private String username;
+	private String userpassword;
+	
+	public LoginRequest() {
+		
+	}
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username = username;
+	}
+	public String getUserpassword() {
+		return userpassword;
+	}
+	public void setUserpassword(String userpassword) {
+		this.userpassword = userpassword;
+	}
+	
+	
+//	 facf0306-c5c6-44c8-8e28-ea7f56aecc0d
+//	Using generated security password: facf0306-c5c6-44c8-8e28-ea7f56aecc0d
+
+	
+
+}
