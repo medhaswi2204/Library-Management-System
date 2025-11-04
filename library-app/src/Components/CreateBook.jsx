@@ -17,7 +17,7 @@ const CreateBook = () => {
     bookImageFile: null
   });
 
-  const handleBack = () => navigate("/adminhome");
+  // const handleBack = () => navigate("/adminhome");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -82,7 +82,7 @@ const CreateBook = () => {
       <div className='createbookcard'>
         <nav className='nav'>
           <ol>
-            <li onClick={handleBack}>Back to Home</li>
+            <li onClick={() => navigate(-1)}>Back to Home</li>
           </ol>
         </nav>
         <table className='createtable'>
